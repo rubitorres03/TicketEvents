@@ -192,7 +192,7 @@ void displayOrganizerMenu(Organizer& organizer){
 
 				TicketType type = static_cast<TicketType>(typeChoice - 1);
 
-				if(!organizer.addTicketTypeToEvent(k, type, price, capacity)) {
+				if(!organizer.addTicketType(k, type, price, capacity)) {
 					cout << "Failed to add ticket type.\n" << endl;
 				} else {
 					cout << "Ticket type added successfully.\n" << endl;

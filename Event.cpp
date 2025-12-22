@@ -115,10 +115,10 @@
       info.capacity = capacity;
       info.sold = 0;
 
-      ticketTpes.push_back (info);
+      ticketTypes.push_back (info);
    }     
 
-   bool Event::sellTicketType(TicketType type, int capacity) {                //just added
+   bool Event::sellTicketType(TicketType type, int quantity) {                //just added
       if (quantity <= 0) 
       return false;
 
@@ -131,9 +131,9 @@
          }
          return false;     //not enough tickets 
       }
+      return false;    //ticket type not found
 
    }
-   return false;           //ticket type not found 
 
    void Event:: displayTicketTypes() const {          //just added
       for (const auto& t: ticketTypes) {
