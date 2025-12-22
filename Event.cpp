@@ -1,7 +1,6 @@
-
-// TO DO: #include all the standard libraries and your own libraries here
    #include <iostream>
    #include <string>
+   #include <vector>
    #include "Event.h"
 // TO DO: function implementations
 
@@ -19,7 +18,8 @@
    : name(otherEvent.name),
      description(otherEvent.description),
      rating(otherEvent.rating),
-     soldTicketsCount(otherEvent.soldTicketsCount) {
+     soldTicketsCount(otherEvent.soldTicketsCount),
+     ticketTypes(otherEvent.ticketTypes) {
       std::cout << "Event copied: " << name << std::endl;
    }
 
@@ -29,6 +29,7 @@
          description = otherEvent.description;
          rating = otherEvent.rating;
          soldTicketsCount = otherEvent.soldTicketsCount;
+         ticketTypes = otherEvent.ticketTypes;
       }
       std::cout << "Event assigned: " << name << std::endl;
       return *this;
@@ -72,6 +73,8 @@
       std::cout << "Description: " << description << std::endl;
       std::cout << "Rating: " << rating << std::endl;
       std::cout << "Tickets sold: " << soldTicketsCount << std::endl;
+      //std:: cout <<"Ticket Types: " << ticketTypes << std::endl; 
+      displayTicketTypes();
    }
 
    bool Event::modify(){
@@ -105,7 +108,56 @@
       }
    }
 
-   
+   void Event::addTicketType(TicketType type, double price, int capacity) {   //just added
+      TicketTypeInfo info;
+      info.type = type;
+      info.price = price;
+      info.capacity = capacity;
+      info.sold = 0;
+
+      ticketTpes.push_back (info);
+   }     
+
+   bool Event::sellTicketType(TicketType type, int capacity) {                //just added
+      if (quantity <= 0) 
+      return false;
+
+      for (auto& t : ticketTypes)
+      if (t.type == type) {
+         if(t.sold + quantity <= t.capacity) {
+            t.sold += quantity;
+            soldTicketsCount += quantity;
+            return true;
+         }
+         return false;     //not enough tickets 
+      }
+
+   }
+   return false;           //ticket type not found 
+
+   void Event:: displayTicketTypes() const {          //just added
+      for (const auto& t: ticketTypes) {
+         std:: cout << "Ticket Type: ";
+
+         switch(t.type) {
+            case TicketType::GENERAL:
+               std::cout << "General: ";
+               break;
+            case TicketType::VIP:
+               std::cout << "VIP";
+               break;
+            case TicketType::STUDENT:
+               std::cout << "Student: ";
+               break;
+         }
+
+         std::cout << "| Price: $" << t.price
+                   << "| Remaining: " << (t.capacity - t.sold)
+                   << std::endl;
+      }
+   }
+
+
    // ------------------------------------------------------------------------------
    // Operator overloading implementation
    bool Event::operator==(const Event& otherEvent) const {

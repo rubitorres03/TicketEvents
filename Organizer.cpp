@@ -1,4 +1,3 @@
-// TO DO: #include needed standard libraries and your own libraries here
    #include <iostream>
    #include <string>
    #include "Organizer.h"
@@ -9,7 +8,7 @@ Organizer::Organizer(){}
 
 
 Organizer::Organizer(const std::string& username, const std::string& email, const std::string& password, const std::string& bio, const std::string& profilePic):
-username(username), email(email), password(password), bio(bio), profilePic(profilePic){
+username(username), email(email), password(password), bio(bio), profilePic(profilePic) {
 }
 // TO DO: function implementations
 Organizer::~Organizer(){   //destructor
@@ -38,7 +37,7 @@ Organizer& Organizer::operator=(const Organizer& otherOrganizer) {    //assignme
 
 
 
-void Organizer::setUsername(const std::string& username){
+void Organizer::setUsername(const std::string& username) {
    Organizer::username = username;
 }
 
@@ -48,7 +47,7 @@ std::string Organizer::getUsername() const{
 }
 
 
-void Organizer::setEmail(const std::string& email){
+void Organizer::setEmail(const std::string& email) {
    Organizer::email = email;
 }
 
@@ -58,7 +57,7 @@ std::string Organizer::getEmail() const{
 }
 
 
-void Organizer::setPassword(const std::string& password){
+void Organizer::setPassword(const std::string& password) {
    Organizer::password = password;
 }
 
@@ -73,17 +72,17 @@ void Organizer::setBio(const std::string& bio) {
 }
 
 
-std::string Organizer::getBio() const{
+std::string Organizer::getBio() const {
    return Organizer::bio;
 }
 
 
-void Organizer::setProfilePic(const std::string& profilePic){
+void Organizer::setProfilePic(const std::string& profilePic) {
    Organizer::profilePic = profilePic;
 }
 
 
-std::string Organizer::getProfilePic() const{
+std::string Organizer::getProfilePic() const {
    return Organizer::profilePic;
 }
 
@@ -101,13 +100,13 @@ int Organizer::getNumberOfEvents() const {
 // Display Profile function replaced by operator<< overload
 
 
-bool Organizer::modifyPassword(const std::string& password){
+bool Organizer::modifyPassword(const std::string& password) {
 
       setPassword(password);
       return true;
    
 }
-bool Organizer::createEvent(std::shared_ptr<Event> evntPtr){
+bool Organizer::createEvent(std::shared_ptr<Event> evntPtr) {
    if(evntPtr != nullptr){
       return organizerEvents.add(evntPtr);
    }
@@ -122,7 +121,7 @@ void Organizer::displayEventK(int k) const{
 
 }
 
-void Organizer::displayAllEvents(){
+void Organizer::displayAllEvents() {
    std::vector<std::shared_ptr<Event>> bagItems = organizerEvents.toVector();
    int numberOfEntries = bagItems.size();
    for(int i = 0; i < numberOfEntries;i++){
@@ -131,7 +130,7 @@ void Organizer::displayAllEvents(){
    }
    
 }
-bool Organizer::modifyEvent(int k){
+bool Organizer::modifyEvent(int k) {
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k-1);
    if(node && node->getItem() != nullptr){
       return node->getItem()->modify();
@@ -140,7 +139,7 @@ bool Organizer::modifyEvent(int k){
    return false;
 
 }
-bool Organizer::sellTicket(int k, int quantity){
+bool Organizer::sellTicket(int k, int quantity) {
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k-1);
    if(node && node->getItem() != nullptr){
       return node->getItem()->sell(quantity);
@@ -149,8 +148,9 @@ bool Organizer::sellTicket(int k, int quantity){
    return false;
 
 }
-bool Organizer::deleteEvent(int k){
-   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k-1);
+
+bool Organizer::deleteEvent(int k) {
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
    if(node && node->getItem() != nullptr){
       std::shared_ptr<Event> ev = node->getItem();
       organizerEvents.remove(ev);
@@ -159,6 +159,29 @@ bool Organizer::deleteEvent(int k){
    }
    return false;
 
+}
+
+bool Organizer::addTicketTypeToEvent(int k, TicketType type, double price, int capacity) {
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k-1);
+   if (node && node->getItem()) {
+      return node->getItem()->addTicketType(type, price, capacity);
+   }
+   return false; 
+}
+
+bool Organizer::sellTicketType(int k, int quantity) {                 //just added
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
+   if(node && node->getItem() != nullptr) {
+      return node->getItem()->sellTicketType(type,quantity);
+   }
+   return false;
+}
+
+void Organizer::displayEventTicketTypes(int k) const {
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
+   if (node && node->getItem() != nullptr) {
+      node->getItem()->displayEventTicketTypes();
+   }
 }
 
 // Operator == overloading implementation

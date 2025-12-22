@@ -1,75 +1,246 @@
-// TO DO: Implementation of EventTicket340 functions
-#include <iostream>
+#include <iostream> 
 #include <string>
 #include "EventTicket340.h"
+#include "VirtualEvent.h"
+#include "VenueEvent.h"
 #include "Organizer.h"
 
+using namespace std;
 
-// TO DO: implement constructor
-EventTicket340::EventTicket340(){}
+/** 
+ * 
+ * Displays the application's main menu
+ * pre create a new object of type Organizer
+ * @param organizer object to interact with
+ * 
+ * */
+void displayOrganizerMenu(Organizer& organizer){
+	int organizerChoice = 0;
+	do {
+		
+		cout << "\n Hi, "<< organizer.getUsername() <<", what would you like to do:\n"
+		<< "1. Display Profile\n"
+		<< "2. Modify Password\n"
+		<< "3. Create Event\n"
+		<< "4. Display All Events\n"
+		<< "5. Display Kth Event\n"
+		<< "6. Modify Event\n"
+		<< "7. Sell Tickets\n"
+		<< "8. Delete Event\n"
+		<< "9. Add Ticket Type To Event\n"	//just added
+		<< "10. Display Ticket Types\n"		//just added
+		<< "0. Logout\n"
+		<< "Choice: ";
+		cin >> organizerChoice;
 
-// TO DO: implement destructor
-EventTicket340::~EventTicket340(){
-	std::cout << "EventTicket 340 destructor called." << std::endl;
+		switch (organizerChoice) {
+			case 1:{
+				// TO DO: display organizer's profile information
+				// displays Organizer Profile using an overloaded operator 
+				cout << organizer;
+				break;
+			}
+			case 2: {
+				// TO DO: ask for new password and update organizer's password
+				// Ask user to input a new password -> string
+				cin.ignore();
+				string newPassword;
+				cout << "Please Enter new Password: ";
+				getline(cin,newPassword);
+				organizer.modifyPassword(newPassword);
+				
+				break;
+			}
+			case 3: {
+				// TO DO: ask organizer to choose event type, then ask them to input event details.
+				string choice;
+				
+				cin.ignore();
+				cout << "Which event type are you making (virtual or venue):  ";
+				getline(cin,choice);
+				if(choice == "virtual"){
+					// 	Declare a Virtual event object
+					std::shared_ptr<VirtualEvent> EvntPtr = nullptr;
+				
+					// Initialize Virtual Event Object using an overload operator inside Virtual Event Class
+					std::cin >> EvntPtr;
+					
+					// Stores Event inside Event List of Organizer
+					organizer.createEvent(EvntPtr);
+				}else if(choice == "venue"){
+					// Declare a Venue event object
+					std::shared_ptr<VenueEvent> EvntPtr = nullptr;
+
+					// Initialize Venue Event Object using an overload operator inside Venue Event Class
+					std::cin >> EvntPtr;
+
+					//Stored Event inside Event List of Organizer
+					organizer.createEvent(EvntPtr);
+				}
+				
+				break;
+			}
+			case 4:{
+				// TO DO: display all organizer's events
+				//        You may re-use code from class demo
+				organizer.displayAllEvents();
+				
+
+				
+				
+				break;
+			}
+			case 5: {
+				// TO DO: ask the organizer for a value k
+				// Find the Kth event, if k > LinkedBag size, 
+				//    return an error message that includes the size of the LinkedBag
+				cin.ignore();
+				int k;
+				cout <<"Enter the event index you want to view (1 being the latest event created): ";
+				cin >> k;
+				int size = organizer.getNumberOfEvents();
+				if(k > size){
+					cout << "Error Out of Range. Size of LinkedBag" << size << endl;
+				}else{
+					cin.ignore();
+					organizer.displayEventK(k);
+				}
+
+				
+				break;
+			}
+			case 6: {
+				// TO DO: ask the organizer for the index of the event they want to modify.
+				// Find the event, then prompt them for the new name and description.
+				// Modify the event accordingly. 
+				// If index > LinkedBag size, 
+				//    return an error message that includes the size of the LinkedBag
+				cin.ignore();
+				int k;
+				cout <<"Enter the event index you want to modify (1 being the latest event created): ";
+				cin >> k;
+
+				int size = organizer.getNumberOfEvents();
+
+				if(k > size){
+					cout << "Error Out of Range. Size of LinkedBag" << size << endl;
+				}else{
+					organizer.modifyEvent(k);
+				}
+				
+				break;
+			}
+			case 7: {
+				// TO DO: ask the organizer for the index of the event 
+				// Find the event, then sell the tickets. 
+				// If index > LinkedBag size, 
+				//    return an error message that includes the size of the LinkedBag
+				cin.ignore();
+				int k;
+				int quantity;
+				cout << "Enter the event index to sell tickets (1 being the latest event created):  ";
+				cin >> k;
+				cout << "Enter ticket quantity: ";
+				cin >> quantity;
+
+				int size = organizer.getNumberOfEvents();
+				if(k > size){
+					cout << "Error Out of Range. Size of LinkedBag" << size << endl;
+				}else{
+					organizer.sellTicket(k,quantity);
+				}
+				
+				break;
+			}
+			case 8:{
+				// TO DO: ask the organizer for the index of the event they want to delete 
+				// Find the event, then remove it from the list. 
+				// If index > LinkedBag size, 
+				//    return an error message that includes the size of the LinkedBag
+				cin.ignore();
+				int k;
+				cout <<"Enter the event index you want to delete (1 being the latest event created): ";
+				cin >> k;
+				int size = organizer.getNumberOfEvents();
+				if(k > size){
+					cout << "Error Out of Range. Size of LinkedBag" << size << endl;
+				}else{
+					organizer.deleteEvent(k);
+				}
+
+
+				break;
+			}
+
+			case 9: {
+				cin.ignore();
+				int k, type choice, capacity;
+				double price;
+				cout << "Ticket Type:\n"
+					 << "1. General\n"
+					 << "2. VIP\n"
+					 << "3. Student\n"
+					 << "Choice: ";
+				 
+				cin >> typeChoice;
+
+				cout << "Enter ticket price: ";
+				cin >> price;
+
+				cout << "Enter ticket capacity: ";
+				cin >> capacity;
+
+				TicketType type = static_cast<TicketType>(typeChoice - 1);
+
+				if(!organizer.addTicketTypeToEvent(k, type, price, capacity)) {
+					cout << "Failed to add ticket type.\n" << endl;
+				} else {
+					cout << "Ticket type added successfully.\n" << endl;
+				}
+				
+				break;
+			}
+
+			case 10: {
+				int k;
+				cout << "Enter event index";
+				cin >> k;
+				organizer.displayTicketTypes(k);	
+				break;
+			}
+			case 0: {
+				cin.ignore();
+				cout << "Logging you out." << endl;
+				break;
+			}
+			default:
+				cin.ignore();
+				cout << "Invalid choice. Please try again." << endl;
+		}
+
+	} while (organizerChoice != 0);
 }
 
-EventTicket340::EventTicket340(const EventTicket340& other){		     // Copy constructor
-   this->organizer = other.organizer;
+
+int main(){
+	// Instantiating the program using the default constructor
+	// With this implementation, the application will only have one organizer
+	EventTicket340 eventTicket340; 
+
+	cout << eventTicket340; // calls the operator<< overload inside EventTicket340
+
+	
+	// TO DO: Ask the organizer to enter their information 
+	//        Instantiate a new Organizer object
+
+	cin >> eventTicket340; // calls the operator>> overload inside EventTicket340
+	
+
+	// Retrieve the organizer 
+	Organizer currentOrganizer = eventTicket340.getOrganizer();
+
+	// Display the main menu
+	displayOrganizerMenu(currentOrganizer);
+				
+	return 0;
 }
-
-EventTicket340& EventTicket340::operator=(const EventTicket340& other){ // Assignment operator
-   if(this != &other){
-	  this->organizer = other.organizer;
-   }
-   return *this;
-}
-
-void EventTicket340::createOrganizer(const std::string& username, const std::string& email, const std::string& password, const std::string& bio, const std::string& profilePicture){
-   // TO DO: implement function
-   this->organizer = Organizer(username,email,password,bio,profilePicture);
-
-
-}
-
-
-
-Organizer EventTicket340::getOrganizer() const{
-   // TO DO: implement function
-   return this->organizer;
-}
-
-// Operator<< overloading implementation that outputs Banner Message
-std::ostream& operator <<(std::ostream& os, const EventTicket340& event){
-   os << "Welcome to EventTicket 340! " << std::endl;
-   return os; 
-}
-
-// Operator>> overloading implementation that prompts for profile creation
-std::istream& operator>>(std::istream& in, EventTicket340& userInput){
-   std::string username;
-	std::string email;
-	std::string password;
-	std::string bio;
-	std::string profilePicture;
-
-   std::cout << "Please enter a username: ";
-	getline(in,username);
-
-	std::cout << "Please enter an email: ";
-	getline(in,email);
-
-	std::cout << "Please enter a password: ";
-	getline(in,password);
-
-	std::cout << "Please enter a bio: ";
-	getline(in,bio);
-
-	std::cout << "Please enter a profile picture: ";
-	getline(in,profilePicture);
-
-   userInput.createOrganizer(username,email,password,bio,profilePicture);
-
-   return in;
-   
-}
-

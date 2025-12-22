@@ -36,7 +36,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const std::shared_ptr<VenueEvent>& VenDisplay);
 
 private: 
-    std::string venue;       //data fields
+    std::string venue;      
     std::string dateTime;
     int capacity;
 };

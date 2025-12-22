@@ -3,9 +3,6 @@
 
 #include "LinkedBagDS/LinkedBag.h"
 #include "Organizer.h"
-// TO DO include necessary libraries
-
- 
 
 // This class only contains a single organizer
 class EventTicket340 {

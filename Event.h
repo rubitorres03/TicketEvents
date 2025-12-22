@@ -1,11 +1,25 @@
+#include <vector>
 #ifndef EVENT_H
 #define EVENT_H
-// TO DO: #include all the standard libraries and your own libraries here
 
 	#include <iostream>
 	#include <string>
 
 // To DO: define the class Event with the necessary functions' prototypes and data fields
+
+
+	enum class TicketType {					//just added
+		GENERAL,
+		VIP,
+		STUDENT
+	};
+
+	struct TicketTypeInfo {					//just added
+		TicketType type;
+		double price;
+		int capacity;
+		int sold;
+	};
 
 	class Event{
 	protected:
@@ -13,6 +27,7 @@
 	std::string description;
 	int rating;
 	int soldTicketsCount;
+	std::vector<TicketTypeInfo> ticketTypes;
 
 	public:
 	Event();
@@ -39,6 +54,11 @@
 	void display() const;
 	virtual bool modify();
 	virtual bool sell(int quantity);
+	//ticket type & pricing functions
+	void addTicketType(TicketType type, double price, int capacity);
+	bool sellTicketType(TicketType type, int quantity);
+	void displayTicketTypes() const;
+
 
 	// This is a function that allows you to compare two events based on their name.
 	// You may directly include it in your class definition.

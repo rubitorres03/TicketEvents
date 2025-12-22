@@ -1,13 +1,11 @@
 #ifndef ORGANIZER_H
 #define ORGANIZER_H
-// TO DO: #include all the standard libraries and your own libraries here
+
    #include <iostream>
    #include <string>
    #include "Event.h"
    #include "LinkedBagDS/LinkedBag.h"
    #include <memory>
-
-
 
 
 // To DO: define the class Organizer with the necessary functions and data fields
@@ -63,9 +61,9 @@
          bool modifyEvent(int k);
          bool sellTicket(int k, int quantity);
          bool deleteEvent(int k);
-
-
-
+         bool sellTicketType(int k, TicketType type, int quantity);
+         void displayTicketTypes(int k) const;
+         bool addTicketType(int k, TicketType type, double price, int capacity);
 
          bool operator==(const Organizer& otherOrganizer) const;
          
