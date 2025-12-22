@@ -169,7 +169,7 @@ bool Organizer::addTicketTypeToEvent(int k, TicketType type, double price, int c
    return false; 
 }
 
-bool Organizer::sellTicketType(int k, int quantity) {                 //just added
+bool Organizer::sellTicketType(int k, TicketType type, int quantity) {                 //just added
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
    if(node && node->getItem() != nullptr) {
       return node->getItem()->sellTicketType(type,quantity);

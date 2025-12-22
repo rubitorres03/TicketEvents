@@ -174,7 +174,7 @@ void displayOrganizerMenu(Organizer& organizer){
 
 			case 9: {
 				cin.ignore();
-				int k, type choice, capacity;
+				int k, typeChoice, capacity;
 				double price;
 				cout << "Ticket Type:\n"
 					 << "1. General\n"
