@@ -10,7 +10,7 @@ Organizer::Organizer(){}
 Organizer::Organizer(const std::string& username, const std::string& email, const std::string& password, const std::string& bio, const std::string& profilePic):
 username(username), email(email), password(password), bio(bio), profilePic(profilePic) {
 }
-// TO DO: function implementations
+
 Organizer::~Organizer(){   //destructor
    std::cout << "Organizer: " << Organizer::username <<std::endl;
 }

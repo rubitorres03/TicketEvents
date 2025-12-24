@@ -6,6 +6,9 @@
 #include <memory>
 #include "Event.h"
 
+/*
+ * @brief Class representing a venue event in the event ticketing system
+ */
 class VenueEvent : public Event{
 public:
     VenueEvent();

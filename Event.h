@@ -1,20 +1,19 @@
-#include <vector>
 #ifndef EVENT_H
 #define EVENT_H
 
 	#include <iostream>
 	#include <string>
-
-// To DO: define the class Event with the necessary functions' prototypes and data fields
-
-
-	enum class TicketType {					//just added
+	#include <vector>
+/*
+ * @brief Base class for all events
+ */
+	enum class TicketType {					
 		GENERAL,
 		VIP,
 		STUDENT
 	};
 
-	struct TicketTypeInfo {					//just added
+	struct TicketTypeInfo {				
 		TicketType type;
 		double price;
 		int capacity;
@@ -59,11 +58,11 @@
 	bool sellTicketType(TicketType type, int quantity);
 	void displayTicketTypes() const;
 
-
-	// This is a function that allows you to compare two events based on their name.
-	// You may directly include it in your class definition.
-	// You don't need to modify it but will have to put it inside your class.
-	// Operator overloading function prototype:
+	/*
+	* @brief Overloaded operator to compare two events based on their name.
+	* @param otherEvent The other event to compare with.
+	* @return true if the events are equal, false otherwise.
+	*/
 	bool operator==(const Event& otherEvent) const;
 	};
 	

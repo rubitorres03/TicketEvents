@@ -7,8 +7,9 @@
    #include "LinkedBagDS/LinkedBag.h"
    #include <memory>
 
-
-// To DO: define the class Organizer with the necessary functions and data fields
+/*
+ * @brief Class representing an organizer in the event ticketing system
+ */
    class Organizer{
       protected:
       std::string username;
@@ -55,17 +56,24 @@
          void displayProfile() const;
 
          bool modifyPassword(const std::string& password);
-         bool createEvent(std::shared_ptr<Event> evntPtr);
-         void displayEventK(int k) const;
-         void displayAllEvents();
-         bool modifyEvent(int k);
-         bool sellTicket(int k, int quantity);
-         bool deleteEvent(int k);
-         bool sellTicketType(int k, TicketType type, int quantity);
-         //void displayTicketTypes(int k) const;
-         bool addTicketTypeToEvent(int k, TicketType type, double price, int capacity);
-         void displayEventTicketTypes(int k) const;
 
+         bool createEvent(std::shared_ptr<Event> evntPtr);
+
+         void displayEventK(int k) const;
+
+         void displayAllEvents();
+
+         bool modifyEvent(int k);
+
+         bool sellTicket(int k, int quantity);
+
+         bool deleteEvent(int k);
+
+         bool sellTicketType(int k, TicketType type, int quantity);
+
+         bool addTicketTypeToEvent(int k, TicketType type, double price, int capacity);
+
+         void displayEventTicketTypes(int k) const;
 
          bool operator==(const Organizer& otherOrganizer) const;
          

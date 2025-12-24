@@ -13,7 +13,7 @@ using namespace std;
  * pre create a new object of type Organizer
  * @param organizer object to interact with
  * 
- * */
+ **/
 void displayOrganizerMenu(Organizer& organizer){
 	int organizerChoice = 0;
 	do {
@@ -27,12 +27,20 @@ void displayOrganizerMenu(Organizer& organizer){
 		<< "6. Modify Event\n"
 		<< "7. Sell Tickets\n"
 		<< "8. Delete Event\n"
-		<< "9. Add Ticket Type To Event\n"	//just added
-		<< "10. Display Ticket Types\n"		//just added
+		<< "9. Add Ticket Type To Event\n"	
+		<< "10. Display Ticket Types\n"		
 		<< "0. Logout\n"
 		<< "Choice: ";
 		cin >> organizerChoice;
+        
 
+		/*
+		 *
+		 *  @brief The following switch statement will call the appropriate function based on the user's input
+		 *  @param organizerChoice user's choice from the main menu
+		 *  @return void
+		 * 
+		 */
 		switch (organizerChoice) {
 			case 1:{
 				// TO DO: display organizer's profile information
@@ -41,8 +49,6 @@ void displayOrganizerMenu(Organizer& organizer){
 				break;
 			}
 			case 2: {
-				// TO DO: ask for new password and update organizer's password
-				// Ask user to input a new password -> string
 				cin.ignore();
 				string newPassword;
 				cout << "Please Enter new Password: ";
@@ -52,7 +58,6 @@ void displayOrganizerMenu(Organizer& organizer){
 				break;
 			}
 			case 3: {
-				// TO DO: ask organizer to choose event type, then ask them to input event details.
 				string choice;
 				
 				cin.ignore();
@@ -84,10 +89,7 @@ void displayOrganizerMenu(Organizer& organizer){
 				// TO DO: display all organizer's events
 				//        You may re-use code from class demo
 				organizer.displayAllEvents();
-				
-
-				
-				
+					
 				break;
 			}
 			case 5: {
@@ -241,6 +243,10 @@ void displayOrganizerMenu(Organizer& organizer){
 }
 
 
+/*
+ * @brief Main function to run the Event Ticketing System
+ * @return int
+ */
 int main(){
 	// Instantiating the program using the default constructor
 	// With this implementation, the application will only have one organizer
@@ -248,13 +254,8 @@ int main(){
 
 	cout << eventTicket340; // calls the operator<< overload inside EventTicket340
 
-	
-	// TO DO: Ask the organizer to enter their information 
-	//        Instantiate a new Organizer object
-
 	cin >> eventTicket340; // calls the operator>> overload inside EventTicket340
 	
-
 	// Retrieve the organizer 
 	Organizer currentOrganizer = eventTicket340.getOrganizer();
 
