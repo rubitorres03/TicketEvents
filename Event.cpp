@@ -108,7 +108,7 @@
       }
    }
 
-   void Event::addTicketType(TicketType type, double price, int capacity) {   //just added
+   bool Event::addTicketTypeToEvent(TicketType type, double price, int capacity) {   //just added
       TicketTypeInfo info;
       info.type = type;
       info.price = price;
@@ -116,7 +116,9 @@
       info.sold = 0;
 
       ticketTypes.push_back (info);
-   }     
+      return true;
+   }
+
 
    bool Event::sellTicketType(TicketType type, int quantity) {                //just added
       if (quantity <= 0) 

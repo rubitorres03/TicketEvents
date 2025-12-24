@@ -18,7 +18,7 @@ void displayOrganizerMenu(Organizer& organizer){
 	int organizerChoice = 0;
 	do {
 		
-		cout << "\n Hi, "<< organizer.getUsername() <<", what would you like to do:\n"
+		cout << "\n Hi, "<< organizer.getUsername() <<", what would you like to do (choose number) :\n"
 		<< "1. Display Profile\n"
 		<< "2. Modify Password\n"
 		<< "3. Create Event\n"
@@ -173,16 +173,35 @@ void displayOrganizerMenu(Organizer& organizer){
 			}
 
 			case 9: {
-				cin.ignore();
+				//cin.ignore();
 				int k, typeChoice, capacity;
 				double price;
-				cout << "Ticket Type:\n"
+
+				if(organizer.getNumberOfEvents() == 0) {
+					cout << "No events available.\n" << endl;
+					break;
+				}
+
+				cout << "Enter event number: ";
+				cin >> k;
+
+				if(k < 1 || k > organizer.getNumberOfEvents()) {
+					cout << "Invalid event number.\n" << endl;
+					break;
+				}
+
+				cout << "Ticket Types:\n"
 					 << "1. General\n"
 					 << "2. VIP\n"
 					 << "3. Student\n"
 					 << "Choice: ";
 				 
 				cin >> typeChoice;
+
+				if(typeChoice < 1 || typeChoice > 3) {
+					cout << "Invalid ticket type.\n" << endl;
+					break;
+				}
 
 				cout << "Enter ticket price: ";
 				cin >> price;
@@ -192,7 +211,7 @@ void displayOrganizerMenu(Organizer& organizer){
 
 				TicketType type = static_cast<TicketType>(typeChoice - 1);
 
-				if(!organizer.addTicketType(k, type, price, capacity)) {
+				if(!organizer.addTicketTypeToEvent(k, type, price, capacity)) {
 					cout << "Failed to add ticket type.\n" << endl;
 				} else {
 					cout << "Ticket type added successfully.\n" << endl;
@@ -203,9 +222,9 @@ void displayOrganizerMenu(Organizer& organizer){
 
 			case 10: {
 				int k;
-				cout << "Enter event index";
+				cout << "Enter event index: ";
 				cin >> k;
-				organizer.displayTicketTypes(k);	
+				organizer.displayEventTicketTypes(k);	
 				break;
 			}
 			case 0: {

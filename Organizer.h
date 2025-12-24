@@ -62,8 +62,9 @@
          bool sellTicket(int k, int quantity);
          bool deleteEvent(int k);
          bool sellTicketType(int k, TicketType type, int quantity);
-         void displayTicketTypes(int k) const;
+         //void displayTicketTypes(int k) const;
          bool addTicketTypeToEvent(int k, TicketType type, double price, int capacity);
+         void displayEventTicketTypes(int k) const;
 
 
          bool operator==(const Organizer& otherOrganizer) const;

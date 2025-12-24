@@ -90,13 +90,6 @@ int Organizer::getNumberOfEvents() const {
    return this->organizerEvents.getCurrentSize();
 }
 
-//void Organizer::displayProfile() const {
-//   std::cout << "User name: " << username << std::endl;
-//   std::cout << "Email:  " << email << std::endl;
-//   std::cout << " Bio: " << bio << std::endl;
-//   std::cout << " Profile Picture:  " << profilePic << std::endl;
-// }
-
 // Display Profile function replaced by operator<< overload
 
 
@@ -162,9 +155,9 @@ bool Organizer::deleteEvent(int k) {
 }
 
 bool Organizer::addTicketTypeToEvent(int k, TicketType type, double price, int capacity) {
-   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k-1);
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem( k -1 );
    if (node && node->getItem()) {
-      return node->getItem()->addTicketType(type, price, capacity);
+      return node->getItem()->addTicketTypeToEvent(type, price, capacity);
    }
    return false; 
 }
@@ -172,7 +165,7 @@ bool Organizer::addTicketTypeToEvent(int k, TicketType type, double price, int c
 bool Organizer::sellTicketType(int k, TicketType type, int quantity) {                 //just added
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
    if(node && node->getItem() != nullptr) {
-      return node->getItem()->sellTicketType(type,quantity);
+      return node->getItem()->sellTicketType(type, quantity);
    }
    return false;
 }
@@ -180,7 +173,7 @@ bool Organizer::sellTicketType(int k, TicketType type, int quantity) {          
 void Organizer::displayEventTicketTypes(int k) const {
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
    if (node && node->getItem() != nullptr) {
-      node->getItem()->displayEventTicketTypes();
+      node->getItem()->displayTicketTypes();
    }
 }
 

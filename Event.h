@@ -55,7 +55,7 @@
 	virtual bool modify();
 	virtual bool sell(int quantity);
 	//ticket type & pricing functions
-	void addTicketType(TicketType type, double price, int capacity);
+	bool addTicketTypeToEvent(TicketType type, double price, int capacity);
 	bool sellTicketType(TicketType type, int quantity);
 	void displayTicketTypes() const;
 
