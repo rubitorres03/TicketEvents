@@ -2,8 +2,10 @@
    #include <string>
    #include <vector>
    #include "Event.h"
-// TO DO: function implementations
 
+/*
+ * @brief Implementation of the Event class
+ */
    Event::Event() : name(""), description(""), rating(0), soldTicketsCount(0){}
 
 
@@ -73,7 +75,6 @@
       std::cout << "Description: " << description << std::endl;
       std::cout << "Rating: " << rating << std::endl;
       std::cout << "Tickets sold: " << soldTicketsCount << std::endl;
-      //std:: cout <<"Ticket Types: " << ticketTypes << std::endl; 
       displayTicketTypes();
    }
 
@@ -108,7 +109,7 @@
       }
    }
 
-   bool Event::addTicketTypeToEvent(TicketType type, double price, int capacity) {   //just added
+   bool Event::addTicketTypeToEvent(TicketType type, double price, int capacity) {   
       TicketTypeInfo info;
       info.type = type;
       info.price = price;
@@ -120,7 +121,7 @@
    }
 
 
-   bool Event::sellTicketType(TicketType type, int quantity) {                //just added
+   bool Event::sellTicketType(TicketType type, int quantity) {               
       if (quantity <= 0) 
       return false;
 
@@ -137,7 +138,7 @@
 
    }
 
-   void Event:: displayTicketTypes() const {          //just added
+   void Event:: displayTicketTypes() const {         
       for (const auto& t: ticketTypes) {
          std:: cout << "Ticket Type: ";
 

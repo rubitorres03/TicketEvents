@@ -32,8 +32,7 @@ void displayOrganizerMenu(Organizer& organizer){
 		<< "0. Logout\n"
 		<< "Choice: ";
 		cin >> organizerChoice;
-        
-
+    
 		/*
 		 *
 		 *  @brief The following switch statement will call the appropriate function based on the user's input
