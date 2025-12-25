@@ -4,13 +4,10 @@
 #include "EventTicket340.h"
 #include "Organizer.h"
 
-
-// TO DO: implement constructor
 EventTicket340::EventTicket340(){}
 
-// TO DO: implement destructor
 EventTicket340::~EventTicket340(){
-	std::cout << "EventTicket 340 destructor called." << std::endl;
+	std::cout << "Destructor is called." << std::endl;
 }
 
 EventTicket340::EventTicket340(const EventTicket340& other){		     // Copy constructor
@@ -25,7 +22,7 @@ EventTicket340& EventTicket340::operator=(const EventTicket340& other){ // Assig
 }
 
 void EventTicket340::createOrganizer(const std::string& username, const std::string& email, const std::string& password, const std::string& bio, const std::string& profilePicture){
-   // TO DO: implement function
+
    this->organizer = Organizer(username,email,password,bio,profilePicture);
 
 
@@ -34,7 +31,7 @@ void EventTicket340::createOrganizer(const std::string& username, const std::str
 
 
 Organizer EventTicket340::getOrganizer() const{
-   // TO DO: implement function
+
    return this->organizer;
 }
 

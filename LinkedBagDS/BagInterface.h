@@ -59,5 +59,5 @@ public:
    virtual ~BagInterface () { }
 
    
-}; // end BagInterface
+}; 
 #endif

@@ -13,15 +13,11 @@ username(username), email(email), password(password), bio(bio), profilePic(profi
 
 //destructor
 Organizer::~Organizer() = default;   
-   //std::cout << "Organizer: " << Organizer::username <<std::endl;
-
-
 
 Organizer::Organizer(const Organizer& otherOrganizer)    //copy constructor
 : username(otherOrganizer.username), email(otherOrganizer.email),
   password(otherOrganizer.password), bio(otherOrganizer.bio),
   profilePic(otherOrganizer.profilePic), organizerEvents(otherOrganizer.organizerEvents) {
-   //std::cout << "Organizer copied: " << username << std::endl;
 } 
 
 Organizer& Organizer::operator=(const Organizer& otherOrganizer) {    //assignment operator
@@ -33,7 +29,6 @@ Organizer& Organizer::operator=(const Organizer& otherOrganizer) {    //assignme
       profilePic = otherOrganizer.profilePic;
       organizerEvents = otherOrganizer.organizerEvents;
    }
-   //std::cout << "Organizer assigned: " << username << std::endl;
    return *this;
 }
 

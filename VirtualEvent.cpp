@@ -10,11 +10,11 @@ VirtualEvent::VirtualEvent(const std::string& name, const std::string& descripti
     int soldTicketsCount, const std::string& streamLink, const std::string& audience): Event (name, description,
     rating, soldTicketsCount), streamLink(streamLink), audience(audience){}
 
-    VirtualEvent::~VirtualEvent(){      //destructor
+    VirtualEvent::~VirtualEvent(){                                                    //destructor
         std::cout << "Virtual Event deconstructor: " << name << std::endl;
     }
 
-    VirtualEvent::VirtualEvent(const VirtualEvent& otherVirtualEvent)    //copy constructor
+    VirtualEvent::VirtualEvent(const VirtualEvent& otherVirtualEvent)                //copy constructor
     : Event(otherVirtualEvent), streamLink(otherVirtualEvent.streamLink), 
     audience(otherVirtualEvent.audience) {
         std::cout << "VirtualEvent copied: " << name << std::endl;

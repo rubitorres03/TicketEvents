@@ -184,7 +184,6 @@
 
    void Event::displaySalesReport() const {
       EventSalesReport report = generateSalesReport();
-      //double totalRevenue = 0;
       std::cout << "\n=====Sales Report=====" << std::endl;
       std::cout << "Event: " << report.eventName << std::endl;
 

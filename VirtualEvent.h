@@ -13,9 +13,9 @@ public:
     VirtualEvent(const std::string& name, const std::string& description, int rating, int soldTicketsCount,
          const std::string& streamLink, const std::string& audience);
 
-    ~VirtualEvent();  //destructor
+    ~VirtualEvent();                                                //destructor
 
-    VirtualEvent(const VirtualEvent& otherVirtualEvent); //copy constructor
+    VirtualEvent(const VirtualEvent& otherVirtualEvent);            //copy constructor
 
     VirtualEvent& operator=(const VirtualEvent& otherVirtualEvent); //assignment operator
 

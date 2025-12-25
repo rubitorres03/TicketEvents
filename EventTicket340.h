@@ -24,10 +24,10 @@ class EventTicket340 {
 			const std::string& password, const std::string& bio,
 			 const std::string& profilePicture);
 
-		// Retrieve the organizer object
+		
 		Organizer getOrganizer() const;
 
-		//friend function
+	
 		friend std::ostream& operator<<(std::ostream& os, const EventTicket340& event);
 
 		friend std::istream& operator>>(std::istream& in, EventTicket340& userInput);
