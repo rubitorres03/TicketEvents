@@ -7,6 +7,8 @@
 /*
  * @brief Base class for all events
  */
+
+ // ------------------Ticket Type Data Models------------------
 	enum class TicketType {					
 		GENERAL,
 		VIP,
@@ -18,6 +20,22 @@
 		double price;
 		int capacity;
 		int sold;
+		
+	};
+
+	// ------------------Sales Report Data Models------------------
+	struct TicketTypeReport {
+		TicketType type;
+		int sold;
+		int capacity;
+		double revenue;
+	};
+
+	struct EventSalesReport {
+		std::string eventName;
+		double totalRevenue;
+		int totalTicketsSold;
+		std::vector<TicketTypeReport> ticketReports;
 	};
 
 	class Event{
@@ -27,6 +45,7 @@
 	int rating;
 	int soldTicketsCount;
 	std::vector<TicketTypeInfo> ticketTypes;
+	
 
 	public:
 	Event();
@@ -51,12 +70,21 @@
 
 	//Functions that Event should have
 	void display() const;
+
 	virtual bool modify();
+
 	virtual bool sell(int quantity);
+
 	//ticket type & pricing functions
 	bool addTicketTypeToEvent(TicketType type, double price, int capacity);
+
 	bool sellTicketType(TicketType type, int quantity);
+
 	void displayTicketTypes() const;
+
+	EventSalesReport generateSalesReport() const;
+	
+	void displaySalesReport() const;
 
 	/*
 	* @brief Overloaded operator to compare two events based on their name.

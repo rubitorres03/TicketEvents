@@ -8,9 +8,6 @@
 #include "Node.h"
 #include <cstddef>
 
-
-// Assignment 2 functions -------------------------------------------
-// TO DO: implement the two functions here
 template<class ItemType>
 bool LinkedBag<ItemType>::reverseAppendK(const ItemType& newEntry, const int& k){
  	int kEntry = itemCount - k;
@@ -94,24 +91,24 @@ LinkedBag<ItemType>::LinkedBag(const LinkedBag<ItemType>& aBag){
 		}  // end while
 		
 		newChainPtr->setNext(nullptr);				  // Flag end of chain
-	}  // end if
-}  // end copy constructor
+	}  
+}  
 
 template<class ItemType>
 LinkedBag<ItemType>::~LinkedBag(){
 	clear();
-}  // end destructor
+}  
 
 
 template<class ItemType>
 bool LinkedBag<ItemType>::isEmpty() const{
 	return itemCount == 0;
-}  // end isEmpty
+} 
 
 template<class ItemType>
 int LinkedBag<ItemType>::getCurrentSize() const{
 	return itemCount;
-}  // end getCurrentSize
+}  
 
 template<class ItemType>
 bool LinkedBag<ItemType>::add(const ItemType& newEntry){
@@ -135,10 +132,10 @@ std::vector<ItemType> LinkedBag<ItemType>::toVector() const{
 		bagContents.push_back(curPtr->getItem());
 		curPtr = curPtr->getNext();
 		counter++;
-	}  // end while
+	}  
 	
 	return bagContents;
-}  // end toVector
+}  
 
 template<class ItemType>
 bool LinkedBag<ItemType>::remove(const ItemType& anEntry){
@@ -158,10 +155,10 @@ bool LinkedBag<ItemType>::remove(const ItemType& anEntry){
 		nodeToDeletePtr = nullptr;
 		
 		itemCount--;
-	} // end if
+	} 
 	
 	return canRemoveItem;
-}  // end remove
+}  
 
 template<class ItemType>
 void LinkedBag<ItemType>::clear(){
@@ -174,11 +171,10 @@ void LinkedBag<ItemType>::clear(){
 		delete nodeToDeletePtr;
 		
 		nodeToDeletePtr = headPtr;
-	}  // end while
-	// headPtr is nullptr; nodeToDeletePtr is nullptr
+	}  
 	
 	itemCount = 0;
-}  // end clear
+}  
 
 template<class ItemType>
 int LinkedBag<ItemType>::getFrequencyOf(const ItemType& anEntry) const{
@@ -188,19 +184,19 @@ int LinkedBag<ItemType>::getFrequencyOf(const ItemType& anEntry) const{
 	while ((curPtr != nullptr) && (counter < itemCount)){
 		if (anEntry == curPtr->getItem()){
 			frequency++;
-		} // end if
+		} 
 		
 		counter++;
 		curPtr = curPtr->getNext();
-	} // end while
+	} 
 	
 	return frequency;
-}  // end getFrequencyOf
+}  
 
 template<class ItemType>
 bool LinkedBag<ItemType>::contains(const ItemType& anEntry) const{
 	return (getPointerTo(anEntry) != nullptr);
-}  // end contains
+}  
 
 
 
@@ -217,8 +213,8 @@ Node<ItemType>* LinkedBag<ItemType>::getPointerTo(const ItemType& anEntry) const
 			found = true;
 		else
 			curPtr = curPtr->getNext();
-	} // end while
+	} 
 	
 	return curPtr;
-} // end getPointerTo
+} 
 

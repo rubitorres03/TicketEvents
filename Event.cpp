@@ -160,6 +160,57 @@
       }
    }
 
+   EventSalesReport Event::generateSalesReport() const {
+      EventSalesReport report;
+      report.eventName = name;
+      report.totalRevenue = 0.0;
+      report.totalTicketsSold = 0;
+
+      for (const auto& t : ticketTypes) {
+         TicketTypeReport tr;
+         tr.type = t.type;
+         tr.capacity = t.capacity;
+         tr.sold = t.sold;
+         tr.revenue = t.price * t.sold;
+
+         report.totalRevenue += tr.revenue;
+         report.totalTicketsSold += tr.sold;
+
+         report.ticketReports.push_back(tr);
+      }
+
+      return report;
+   }
+
+   void Event::displaySalesReport() const {
+      EventSalesReport report = generateSalesReport();
+      //double totalRevenue = 0;
+      std::cout << "\n=====Sales Report=====" << std::endl;
+      std::cout << "Event: " << report.eventName << std::endl;
+
+      for (const auto& tr : report.ticketReports) {
+         std::cout << "Ticket Type: ";
+         switch(tr.type) {
+            case TicketType::GENERAL:
+               std::cout << "General";
+               break;
+            case TicketType::VIP:
+               std::cout << "VIP";
+               break;
+            case TicketType::STUDENT:
+               std::cout << "Student";
+               break;
+         }
+         std::cout << "| Revenue: $" << tr.revenue
+                   << "| Sold: " << tr.sold << "/" << tr.capacity
+                   << std::endl;
+      }
+
+      std::cout << "------------------------\n";
+      std::cout << "Total Tickets Sold: " << report.totalTicketsSold << "\n";
+      std::cout << "Total Revenue: $" << report.totalRevenue << "\n";
+   }
+
 
    // ------------------------------------------------------------------------------
    // Operator overloading implementation

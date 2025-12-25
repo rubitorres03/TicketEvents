@@ -14,23 +14,26 @@ template<class ItemType>
 class LinkedBag : public BagInterface<ItemType>
 {
 private:
-	Node<ItemType>* headPtr; // Pointer to first node
-	int itemCount;			  // Current count of bag items
+	Node<ItemType>* headPtr;    // Pointer to first node
+	int itemCount;			    // Current count of bag items
 	
-	// Returns either a pointer to the node containing a given entry
-	// or the null pointer if the entry is not in the bag.
-	// Node<ItemType>* getPointerTo(const ItemType& target) const;
+/*
+ * @brief Returns a pointer to the node containing a given entry or nullptr if not found
+ * @param target The entry to find in the bag
+ * @return Pointer to the node containing the target entry, or nullptr if not found
+ *
+ */
 	Node<ItemType>* getPointerTo(const ItemType& target) const;
 	
 public:
 	LinkedBag();
-	LinkedBag(const LinkedBag<ItemType>& aBag); // Copy constructor
-	virtual ~LinkedBag();						// Destructor should be virtual
+	LinkedBag(const LinkedBag<ItemType>& aBag); 
+	virtual ~LinkedBag();						
 
-	// Assignment 2 functions -------------------------------------------
+	
 	bool reverseAppendK(const ItemType& newEntry, const int& k);
 	Node<ItemType>* findKthItem(const int& indexK) const;
-	// ------------------------------------------------------------------
+
 	
 	int getCurrentSize() const;
 	bool isEmpty() const;
@@ -43,7 +46,7 @@ public:
 
 
 
-}; // end LinkedBag
+};
 
 #include "LinkedBag.cpp"
 #endif

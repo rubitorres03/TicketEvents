@@ -18,18 +18,19 @@ void displayOrganizerMenu(Organizer& organizer){
 	int organizerChoice = 0;
 	do {
 		
-		cout << "\n Hi, "<< organizer.getUsername() <<", what would you like to do (choose number) :\n"
-		<< "1. Display Profile\n"
-		<< "2. Modify Password\n"
-		<< "3. Create Event\n"
-		<< "4. Display All Events\n"
-		<< "5. Display Kth Event\n"
-		<< "6. Modify Event\n"
-		<< "7. Sell Tickets\n"
-		<< "8. Delete Event\n"
-		<< "9. Add Ticket Type To Event\n"	
-		<< "10. Display Ticket Types\n"		
-		<< "0. Logout\n"
+		cout << "\n Hi, "<< organizer.getUsername() <<", what would you like to do:\n"
+		<< "1.  Display Profile\n"
+		<< "2.  Modify Password\n"
+		<< "3.  Create Event\n"
+		<< "4.  Display All Events\n"
+		<< "5.  Display Kth Event\n"
+		<< "6.  Modify Event\n"
+		<< "7.  Sell Tickets\n"
+		<< "8.  Delete Event\n"
+		<< "9.  Add Ticket Type To Event\n"	
+		<< "10. Display Ticket Types\n"	
+		<< "11. View Event Sales Reports\n"	
+		<< "0.  Logout\n"
 		<< "Choice: ";
 		cin >> organizerChoice;
     
@@ -85,8 +86,6 @@ void displayOrganizerMenu(Organizer& organizer){
 				break;
 			}
 			case 4:{
-				// TO DO: display all organizer's events
-				//        You may re-use code from class demo
 				organizer.displayAllEvents();
 					
 				break;
@@ -228,6 +227,25 @@ void displayOrganizerMenu(Organizer& organizer){
 				organizer.displayEventTicketTypes(k);	
 				break;
 			}
+
+			case 11: {
+				int k;
+
+				if (organizer.getNumberOfEvents() == 0) {
+					cout << "No events available.\n";
+					break;
+				}
+				cout << "Enter event index to view sales report: ";
+				cin >> k;
+
+				if (k < 1 || k > organizer.getNumberOfEvents()) {
+					cout << "Invalid event number.\n";
+					break;
+				}
+				organizer.displayEventSalesReport(k);
+				break;
+			}
+			
 			case 0: {
 				cin.ignore();
 				cout << "Logging you out." << endl;

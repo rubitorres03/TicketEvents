@@ -11,15 +11,17 @@ Organizer::Organizer(const std::string& username, const std::string& email, cons
 username(username), email(email), password(password), bio(bio), profilePic(profilePic) {
 }
 
-Organizer::~Organizer(){   //destructor
-   std::cout << "Organizer: " << Organizer::username <<std::endl;
-}
+//destructor
+Organizer::~Organizer() = default;   
+   //std::cout << "Organizer: " << Organizer::username <<std::endl;
+
+
 
 Organizer::Organizer(const Organizer& otherOrganizer)    //copy constructor
 : username(otherOrganizer.username), email(otherOrganizer.email),
   password(otherOrganizer.password), bio(otherOrganizer.bio),
   profilePic(otherOrganizer.profilePic), organizerEvents(otherOrganizer.organizerEvents) {
-   std::cout << "Organizer copied: " << username << std::endl;
+   //std::cout << "Organizer copied: " << username << std::endl;
 } 
 
 Organizer& Organizer::operator=(const Organizer& otherOrganizer) {    //assignment operator
@@ -31,7 +33,7 @@ Organizer& Organizer::operator=(const Organizer& otherOrganizer) {    //assignme
       profilePic = otherOrganizer.profilePic;
       organizerEvents = otherOrganizer.organizerEvents;
    }
-   std::cout << "Organizer assigned: " << username << std::endl;
+   //std::cout << "Organizer assigned: " << username << std::endl;
    return *this;
 }
 
@@ -89,8 +91,6 @@ std::string Organizer::getProfilePic() const {
 int Organizer::getNumberOfEvents() const {
    return this->organizerEvents.getCurrentSize();
 }
-
-// Display Profile function replaced by operator<< overload
 
 
 bool Organizer::modifyPassword(const std::string& password) {
@@ -162,7 +162,7 @@ bool Organizer::addTicketTypeToEvent(int k, TicketType type, double price, int c
    return false; 
 }
 
-bool Organizer::sellTicketType(int k, TicketType type, int quantity) {                 //just added
+bool Organizer::sellTicketType(int k, TicketType type, int quantity) {                 
    Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
    if(node && node->getItem() != nullptr) {
       return node->getItem()->sellTicketType(type, quantity);
@@ -177,12 +177,25 @@ void Organizer::displayEventTicketTypes(int k) const {
    }
 }
 
-// Operator == overloading implementation
+void Organizer::displayEventSalesReport(int k) const {
+   Node<std::shared_ptr<Event>>* node = organizerEvents.findKthItem(k - 1);
+   if (node && node->getItem() != nullptr) {
+      node->getItem()->displaySalesReport();
+   }
+
+}
+
+/*
+ * @brief Overloads the == operator to compare two Organizer objects based on their username and email.
+ */
 bool Organizer::operator==(const Organizer& otherOrganizer) const {
    return (Organizer::username == otherOrganizer.username) && (Organizer::email == otherOrganizer.email);
 }
 
-// Operator<< overloading implementation that displays Organizer Profile
+
+/*
+ * @brief Overloads the << operator to display the Organizer's profile information.
+ */
 std::ostream& operator<<(std::ostream& os, const Organizer& org){
    os << "User Name: " << org.username << "\n" 
       << "Email: " << org.email << "\n" 
