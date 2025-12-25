@@ -13,7 +13,7 @@ The application allows an Organizer to create and manage events, define ticket t
 - Create and manage an organizer profile
 - Update password securely
 - Display organizer profile information
-- 
+
 📅 Event Management
 - Create events (Virtual or Venue)
 - Modify event details (name, description, rating)
