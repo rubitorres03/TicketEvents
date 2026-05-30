@@ -70,7 +70,7 @@ g++ *.cpp -o prog
 6. Generate sales reports
 7. Log out
 
-👩‍💻 Author
+Author
 
 Rubi Torres
 
