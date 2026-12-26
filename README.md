@@ -1,7 +1,7 @@
 ## Overview
 
 **Ticket Events**
-A console-based Event Ticket Management System written in C++, designed to simulate a real-world ticketing platform. The program allows users to manage profiles, create and modify events, and sell tickets with validation and error handling.
+- A console-based Event Ticket Management System written in C++, designed to simulate a real-world ticketing platform. The program allows users to manage profiles, create and modify events, and sell tickets with validation and error handling.
 This project demonstrates object-oriented programming, data structures, and application logic in C++.
 
 The application allows an Organizer to create and manage events, define ticket types, sell tickets, and generate detailed sales reports. The system supports both virtual and venue-based events and is built with extensibility in mind.
