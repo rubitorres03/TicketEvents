@@ -1,5 +1,6 @@
-📌 Overview
-# Ticket Events
+## Overview
+
+**Ticket Events**
 A console-based Event Ticket Management System written in C++, designed to simulate a real-world ticketing platform. The program allows users to manage profiles, create and modify events, and sell tickets with validation and error handling.
 This project demonstrates object-oriented programming, data structures, and application logic in C++.
 
@@ -7,7 +8,7 @@ The application allows an Organizer to create and manage events, define ticket t
 
 -------------------------------------------------------------
 
-🚀 Features
+**Features**
 
 👤 Organizer Management 
 - Create and manage an organizer profile
@@ -47,7 +48,7 @@ The application allows an Organizer to create and manage events, define ticket t
 - Rule of Three implemented where appropriate
 - Clear separation of .h and .cpp files
 
-🛠️ Technologies Used
+**🛠️ Technologies Used**
 
 - C++ (C++17 compatible)
 - Standard Template Library (STL)
@@ -74,6 +75,4 @@ Author
 
 Rubi Torres
 
-Computer Science Student 
-
-GitHub: rubitorres03
+Computer Science Graduate (Fall 2026)
